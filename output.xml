@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on win32)" generated="2025-08-08T00:55:54.415185" rpa="false" schemaversion="5">
+<suite id="s1" name="Board Put" source="C:\Users\aline\Academy-T14-Invictus\tests\board\board_put.robot">
+<test id="s1-t1" name="Funcional: Atualizar uma Diretoria por id" line="6">
+<kw name="Criar sessão autorizada" owner="login">
+<kw name="Criar sessão" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:54.691570" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:54.691371" elapsed="0.000230"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:54.691854" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:54.691694" elapsed="0.000299"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:54.691041" elapsed="0.001003"/>
+</kw>
+<kw name="Login com usuário sysadmin" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:54.692401" level="INFO">${body} = {'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<var>${body}</var>
+<arg>mail=sysadmin@qacoders.com</arg>
+<arg>password=1234@Test</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:54.692289" elapsed="0.000129"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:54.692556" level="INFO">{'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:54.692480" elapsed="0.000101"/>
+</kw>
+<kw name="Criar sessão" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:54.692847" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:54.692761" elapsed="0.000100"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:54.693021" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:54.692917" elapsed="0.000189"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:54.692651" elapsed="0.000491"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:55.504244" level="INFO">POST Request : url=https://api-supernatural.qacoders.dev.br/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '58'} 
+ body=b'{"mail": "sysadmin@qacoders.com", "password": "1234@Test"}' 
+ </msg>
+<msg time="2025-08-08T00:55:55.504540" level="INFO">POST Response : url=https://api-supernatural.qacoders.dev.br/api/login 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '1334', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:48 GMT', 'Etag': 'W/"536-rOw3uHYLxZS6BfNELU7YdA8zlyE"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!","user":{"_id":"6888ecda6d0acf13553c9eec","fullName":"Qa-Coders-SYSADMIN","mail":"sysadmin@qacoders.com","password":"$2b$10$LgD0Z/OD9TL6XFx2gPEpq.S6JTP1EDgaT/I5LIo7VeMWOqtzQJh2K","accessProfile":"SYSADMIN","cpf":"11111111111","status":true,"audit":[{"registeredBy":{"userId":"111111111111111111","userLogin":"sysadmin@qacoders.com"},"registrationDate":"terça-feira, 29/07/2025, 12:46:34 BRT","registrationNumber":"01","companyId":"Qa.Coders","_id":"6888ecda6d0acf13553c9eed"}],"__v":0},"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDgsImV4cCI6MTc1NDcxMTc0OH0.gmvsZHu4N8XOj87PNu0zdbdUCVwZwWpx1Pged6dxSBE"} 
+ </msg>
+<msg time="2025-08-08T00:55:55.504725" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:55.505565" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=invictus</arg>
+<arg>url=/login</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-08T00:55:54.693187" elapsed="0.812461"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.507095" level="INFO">{'msg': 'Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!', 'user': {'_id': '6888ecda6d0acf13553c9eec', 'fullName': 'Qa-Coders-SYSADMIN', 'mail': 'sysadmin@qacoders.com', 'password': '$2b$10$LgD0Z/OD9TL6XFx2gPEpq.S6JTP1EDgaT/I5LIo7VeMWOqtzQJh2K', 'accessProfile': 'SYSADMIN', 'cpf': '11111111111', 'status': True, 'audit': [{'registeredBy': {'userId': '111111111111111111', 'userLogin': 'sysadmin@qacoders.com'}, 'registrationDate': 'terça-feira, 29/07/2025, 12:46:34 BRT', 'registrationNumber': '01', 'companyId': 'Qa.Coders', '_id': '6888ecda6d0acf13553c9eed'}], '__v': 0}, 'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDgsImV4cCI6MTc1NDcxMTc0OH0.gmvsZHu4N8XOj87PNu0zdbdUCVwZwWpx1Pged6dxSBE'}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.505975" elapsed="0.001267"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.508532" level="INFO">${TOKEN} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9...</msg>
+<arg>${TOKEN}</arg>
+<arg>${resposta.json()["token"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.507900" elapsed="0.000669"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:54.692134" elapsed="0.816484"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.508850" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWV...</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<arg>Authorization=${TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.508691" elapsed="0.000177"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:55.509080" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDgsImV4cCI6MTc1NDcxMTc0OH0.gmvsZHu4N8XOj87PNu0zdbdUCVwZwWpx1Pged6dxSBE'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:55.508941" elapsed="0.000243"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:54.690793" elapsed="0.818434"/>
+</kw>
+<kw name="Criar diretoria" owner="board">
+<kw name="Generate Random String" owner="String">
+<msg time="2025-08-08T00:55:55.510032" level="INFO">${palavra_randomica} = CttWOvcmt</msg>
+<var>${palavra_randomica}</var>
+<arg>length=9</arg>
+<arg>chars=[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.509843" elapsed="0.000208"/>
+</kw>
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2025-08-08T00:55:55.510221" level="INFO">${palavra_randomica} = cttwovcmt</msg>
+<var>${palavra_randomica}</var>
+<arg>${palavra_randomica}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.510125" elapsed="0.000116"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.510748" level="INFO">${PALAVRA_RAMDOMICA} = Bcttwovcmt</msg>
+<arg>${PALAVRA_RAMDOMICA}</arg>
+<arg>B${palavra_randomica}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.510308" elapsed="0.000467"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.511210" level="INFO">${BOARD_NAME} = cttwovcmt</msg>
+<arg>${BOARD_NAME}</arg>
+<arg>${palavra_randomica}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.510846" elapsed="0.000391"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.511389" level="INFO">cttwovcmt</msg>
+<arg>${BOARD_NAME}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.511314" elapsed="0.000101"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.509666" elapsed="0.001784"/>
+</kw>
+<kw name="Atualizar uma Diretoria por id" owner="board">
+<kw name="Cadastrar diretoria" owner="board">
+<kw name="Criar diretoria" owner="board">
+<kw name="Generate Random String" owner="String">
+<msg time="2025-08-08T00:55:55.512534" level="INFO">${palavra_randomica} = tVAmfwOXX</msg>
+<var>${palavra_randomica}</var>
+<arg>length=9</arg>
+<arg>chars=[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.512373" elapsed="0.000180"/>
+</kw>
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2025-08-08T00:55:55.512713" level="INFO">${palavra_randomica} = tvamfwoxx</msg>
+<var>${palavra_randomica}</var>
+<arg>${palavra_randomica}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.512621" elapsed="0.000107"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.512913" level="INFO">${PALAVRA_RAMDOMICA} = Btvamfwoxx</msg>
+<arg>${PALAVRA_RAMDOMICA}</arg>
+<arg>B${palavra_randomica}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.512791" elapsed="0.000146"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.513104" level="INFO">${BOARD_NAME} = tvamfwoxx</msg>
+<arg>${BOARD_NAME}</arg>
+<arg>${palavra_randomica}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.512997" elapsed="0.000133"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.513263" level="INFO">tvamfwoxx</msg>
+<arg>${BOARD_NAME}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.513192" elapsed="0.000097"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.512234" elapsed="0.001087"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.513514" level="INFO">${body} = {'boardName': 'tvamfwoxx'}</msg>
+<var>${body}</var>
+<arg>boardName=${BOARD_NAME}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.513376" elapsed="0.000154"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.513656" level="INFO">{'boardName': 'tvamfwoxx'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.513589" elapsed="0.000093"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:55.627308" level="INFO">POST Request : url=https://api-supernatural.qacoders.dev.br/api/board/ 
+ path_url=/api/board/ 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDgsImV4cCI6MTc1NDcxMTc0OH0.gmvsZHu4N8XOj87PNu0zdbdUCVwZwWpx1Pged6dxSBE', 'Content-Length': '26'} 
+ body=b'{"boardName": "tvamfwoxx"}' 
+ </msg>
+<msg time="2025-08-08T00:55:55.627499" level="INFO">POST Response : url=https://api-supernatural.qacoders.dev.br/api/board/ 
+ status=201, reason=Created 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '344', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:48 GMT', 'Etag': 'W/"158-LEafEpHoqekgf+ERp5VE4igycFk"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Cadastro realizado com sucesso!","newBoard":{"boardName":"tvamfwoxx","boardCode":"325","status":true,"audit":[{"registrationDate":"sexta-feira, 08/08/2025, 00:55:48 BRT","registeredBy":{"userId":"6888ecda6d0acf13553c9eec","userLogin":"sysadmin@qacoders.com"},"_id":"68957544e56b350eb66f7b0a"}],"_id":"68957544e56b350eb66f7b09","__v":0}} 
+ </msg>
+<msg time="2025-08-08T00:55:55.627588" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:55.628135" level="INFO">${resposta} = &lt;Response [201]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=invictus</arg>
+<arg>url=/board/</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.513738" elapsed="0.114453"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.629120" level="INFO">{'msg': 'Cadastro realizado com sucesso!', 'newBoard': {'boardName': 'tvamfwoxx', 'boardCode': '325', 'status': True, 'audit': [{'registrationDate': 'sexta-feira, 08/08/2025, 00:55:48 BRT', 'registeredBy': {'userId': '6888ecda6d0acf13553c9eec', 'userLogin': 'sysadmin@qacoders.com'}, '_id': '68957544e56b350eb66f7b0a'}], '_id': '68957544e56b350eb66f7b09', '__v': 0}}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.628417" elapsed="0.000778"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.629912" level="INFO">${BOARD_ID} = 68957544e56b350eb66f7b09</msg>
+<arg>${BOARD_ID}</arg>
+<arg>${resposta.json()["newBoard"]["_id"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.629331" elapsed="0.000620"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.630129" level="INFO">68957544e56b350eb66f7b09</msg>
+<arg>${BOARD_ID}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.630033" elapsed="0.000127"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.512067" elapsed="0.118137"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.630438" level="INFO">${body} = {'boardName': ' New tvamfwoxx'}</msg>
+<var>${body}</var>
+<arg>boardName= New ${BOARD_NAME}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.630270" elapsed="0.000187"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:55.704159" level="INFO">PUT Request : url=https://api-supernatural.qacoders.dev.br/api/board/68957544e56b350eb66f7b09 
+ path_url=/api/board/68957544e56b350eb66f7b09 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDgsImV4cCI6MTc1NDcxMTc0OH0.gmvsZHu4N8XOj87PNu0zdbdUCVwZwWpx1Pged6dxSBE', 'Content-Length': '31'} 
+ body=b'{"boardName": " New tvamfwoxx"}' 
+ </msg>
+<msg time="2025-08-08T00:55:55.704294" level="INFO">PUT Response : url=https://api-supernatural.qacoders.dev.br/api/board/68957544e56b350eb66f7b09 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '527', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:48 GMT', 'Etag': 'W/"20f-3ptTok4pD384eUEp5zEj6wJYko4"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Cadastro atualizado com sucesso.","updatedBoard":{"_id":"68957544e56b350eb66f7b09","boardName":"New tvamfwoxx","boardCode":"325","status":true,"audit":[{"registeredBy":{"userId":"6888ecda6d0acf13553c9eec","userLogin":"sysadmin@qacoders.com"},"registrationDate":"sexta-feira, 08/08/2025, 00:55:48 BRT","_id":"68957544e56b350eb66f7b0a"},{"updatedBy":{"userId":"6888ecda6d0acf13553c9eec","userLogin":"sysadmin@qacoders.com"},"updateDate":"sexta-feira, 08/08/2025, 00:55:48 BRT","_id":"68957544e56b350eb66f7b10"}],"__v":0}} 
+ </msg>
+<msg time="2025-08-08T00:55:55.704409" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:55.704976" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=invictus</arg>
+<arg>url=/board/${BOARD_ID}</arg>
+<arg>json=${body}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.630538" elapsed="0.074491"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.705684" level="INFO">{'msg': 'Cadastro atualizado com sucesso.', 'updatedBoard': {'_id': '68957544e56b350eb66f7b09', 'boardName': 'New tvamfwoxx', 'boardCode': '325', 'status': True, 'audit': [{'registeredBy': {'userId': '6888ecda6d0acf13553c9eec', 'userLogin': 'sysadmin@qacoders.com'}, 'registrationDate': 'sexta-feira, 08/08/2025, 00:55:48 BRT', '_id': '68957544e56b350eb66f7b0a'}, {'updatedBy': {'userId': '6888ecda6d0acf13553c9eec', 'userLogin': 'sysadmin@qacoders.com'}, 'updateDate': 'sexta-feira, 08/08/2025, 00:55:48 BRT', '_id': '68957544e56b350eb66f7b10'}], '__v': 0}}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.705196" elapsed="0.000536"/>
+</kw>
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${resposta.json()}</arg>
+<arg>msg</arg>
+<arg>Cadastro atualizado com sucesso.</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.705830" elapsed="0.000380"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.511856" elapsed="0.194412"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:54.690212" elapsed="1.016273"/>
+</test>
+<test id="s1-t2" name="Não funcional: Atualizar diretoria com caracteres não permitidos" line="12">
+<kw name="Criar sessão autorizada" owner="login">
+<kw name="Criar sessão" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.708018" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.707905" elapsed="0.000130"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:55.708272" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:55.708150" elapsed="0.000219"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.707738" elapsed="0.000668"/>
+</kw>
+<kw name="Login com usuário sysadmin" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.708692" level="INFO">${body} = {'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<var>${body}</var>
+<arg>mail=sysadmin@qacoders.com</arg>
+<arg>password=1234@Test</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.708600" elapsed="0.000108"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.708841" level="INFO">{'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.708769" elapsed="0.000097"/>
+</kw>
+<kw name="Criar sessão" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:55.709164" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.709057" elapsed="0.000122"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:55.709338" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:55.709236" elapsed="0.000179"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.708939" elapsed="0.000510"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:56.499767" level="INFO">POST Request : url=https://api-supernatural.qacoders.dev.br/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '58'} 
+ body=b'{"mail": "sysadmin@qacoders.com", "password": "1234@Test"}' 
+ </msg>
+<msg time="2025-08-08T00:55:56.499965" level="INFO">POST Response : url=https://api-supernatural.qacoders.dev.br/api/login 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '1334', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:48 GMT', 'Etag': 'W/"536-20vFRBFX8ySPMp+DTObV6Uw+5n8"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!","user":{"_id":"6888ecda6d0acf13553c9eec","fullName":"Qa-Coders-SYSADMIN","mail":"sysadmin@qacoders.com","password":"$2b$10$LgD0Z/OD9TL6XFx2gPEpq.S6JTP1EDgaT/I5LIo7VeMWOqtzQJh2K","accessProfile":"SYSADMIN","cpf":"11111111111","status":true,"audit":[{"registeredBy":{"userId":"111111111111111111","userLogin":"sysadmin@qacoders.com"},"registrationDate":"terça-feira, 29/07/2025, 12:46:34 BRT","registrationNumber":"01","companyId":"Qa.Coders","_id":"6888ecda6d0acf13553c9eed"}],"__v":0},"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDksImV4cCI6MTc1NDcxMTc0OX0.tSxE_ssjNDDJqRrdh5igBWJDxTiC3t3cnxBPNuwbGn4"} 
+ </msg>
+<msg time="2025-08-08T00:55:56.500699" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:56.501605" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=invictus</arg>
+<arg>url=/login</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-08T00:55:55.709497" elapsed="0.792186"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.502829" level="INFO">{'msg': 'Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!', 'user': {'_id': '6888ecda6d0acf13553c9eec', 'fullName': 'Qa-Coders-SYSADMIN', 'mail': 'sysadmin@qacoders.com', 'password': '$2b$10$LgD0Z/OD9TL6XFx2gPEpq.S6JTP1EDgaT/I5LIo7VeMWOqtzQJh2K', 'accessProfile': 'SYSADMIN', 'cpf': '11111111111', 'status': True, 'audit': [{'registeredBy': {'userId': '111111111111111111', 'userLogin': 'sysadmin@qacoders.com'}, 'registrationDate': 'terça-feira, 29/07/2025, 12:46:34 BRT', 'registrationNumber': '01', 'companyId': 'Qa.Coders', '_id': '6888ecda6d0acf13553c9eed'}], '__v': 0}, 'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDksImV4cCI6MTc1NDcxMTc0OX0.tSxE_ssjNDDJqRrdh5igBWJDxTiC3t3cnxBPNuwbGn4'}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.501966" elapsed="0.000978"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.504664" level="INFO">${TOKEN} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9...</msg>
+<arg>${TOKEN}</arg>
+<arg>${resposta.json()["token"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.503183" elapsed="0.001570"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.708485" elapsed="0.796384"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.505774" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWV...</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<arg>Authorization=${TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.505051" elapsed="0.000741"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:56.505969" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDksImV4cCI6MTc1NDcxMTc0OX0.tSxE_ssjNDDJqRrdh5igBWJDxTiC3t3cnxBPNuwbGn4'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:56.505858" elapsed="0.000198"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.707509" elapsed="0.798588"/>
+</kw>
+<kw name="Atulaizar diretoria com caracteres não permitidos" owner="board">
+<kw name="Cadastrar diretoria" owner="board">
+<kw name="Criar diretoria" owner="board">
+<kw name="Generate Random String" owner="String">
+<msg time="2025-08-08T00:55:56.507028" level="INFO">${palavra_randomica} = PYCeQJueQ</msg>
+<var>${palavra_randomica}</var>
+<arg>length=9</arg>
+<arg>chars=[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.506891" elapsed="0.000153"/>
+</kw>
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2025-08-08T00:55:56.507173" level="INFO">${palavra_randomica} = pyceqjueq</msg>
+<var>${palavra_randomica}</var>
+<arg>${palavra_randomica}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.507099" elapsed="0.000087"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.507593" level="INFO">${PALAVRA_RAMDOMICA} = Bpyceqjueq</msg>
+<arg>${PALAVRA_RAMDOMICA}</arg>
+<arg>B${palavra_randomica}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.507237" elapsed="0.000382"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.507973" level="INFO">${BOARD_NAME} = pyceqjueq</msg>
+<arg>${BOARD_NAME}</arg>
+<arg>${palavra_randomica}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.507678" elapsed="0.000317"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.508125" level="INFO">pyceqjueq</msg>
+<arg>${BOARD_NAME}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.508051" elapsed="0.000096"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:56.506787" elapsed="0.001389"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.508332" level="INFO">${body} = {'boardName': 'pyceqjueq'}</msg>
+<var>${body}</var>
+<arg>boardName=${BOARD_NAME}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.508223" elapsed="0.000122"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.508450" level="INFO">{'boardName': 'pyceqjueq'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.508393" elapsed="0.000081"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:56.623872" level="INFO">POST Request : url=https://api-supernatural.qacoders.dev.br/api/board/ 
+ path_url=/api/board/ 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDksImV4cCI6MTc1NDcxMTc0OX0.tSxE_ssjNDDJqRrdh5igBWJDxTiC3t3cnxBPNuwbGn4', 'Content-Length': '26'} 
+ body=b'{"boardName": "pyceqjueq"}' 
+ </msg>
+<msg time="2025-08-08T00:55:56.623952" level="INFO">POST Response : url=https://api-supernatural.qacoders.dev.br/api/board/ 
+ status=201, reason=Created 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '344', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:49 GMT', 'Etag': 'W/"158-3pUEZtZvkQTjazx+uRn4TYjh4aA"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Cadastro realizado com sucesso!","newBoard":{"boardName":"pyceqjueq","boardCode":"326","status":true,"audit":[{"registrationDate":"sexta-feira, 08/08/2025, 00:55:49 BRT","registeredBy":{"userId":"6888ecda6d0acf13553c9eec","userLogin":"sysadmin@qacoders.com"},"_id":"68957545e56b350eb66f7b19"}],"_id":"68957545e56b350eb66f7b18","__v":0}} 
+ </msg>
+<msg time="2025-08-08T00:55:56.623997" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:56.624452" level="INFO">${resposta} = &lt;Response [201]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=invictus</arg>
+<arg>url=/board/</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.508519" elapsed="0.115969"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.624988" level="INFO">{'msg': 'Cadastro realizado com sucesso!', 'newBoard': {'boardName': 'pyceqjueq', 'boardCode': '326', 'status': True, 'audit': [{'registrationDate': 'sexta-feira, 08/08/2025, 00:55:49 BRT', 'registeredBy': {'userId': '6888ecda6d0acf13553c9eec', 'userLogin': 'sysadmin@qacoders.com'}, '_id': '68957545e56b350eb66f7b19'}], '_id': '68957545e56b350eb66f7b18', '__v': 0}}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.624615" elapsed="0.000413"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.625702" level="INFO">${BOARD_ID} = 68957545e56b350eb66f7b18</msg>
+<arg>${BOARD_ID}</arg>
+<arg>${resposta.json()["newBoard"]["_id"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.625119" elapsed="0.000612"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.625891" level="INFO">68957545e56b350eb66f7b18</msg>
+<arg>${BOARD_ID}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.625814" elapsed="0.000103"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:56.506662" elapsed="0.119294"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.626159" level="INFO">${body} = {'boardName': ' @#$pyceqjueq'}</msg>
+<var>${body}</var>
+<arg>boardName= @#$${BOARD_NAME}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.626019" elapsed="0.000157"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:56.655128" level="INFO">PUT Request : url=https://api-supernatural.qacoders.dev.br/api/board/68957545e56b350eb66f7b18 
+ path_url=/api/board/68957545e56b350eb66f7b18 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNDksImV4cCI6MTc1NDcxMTc0OX0.tSxE_ssjNDDJqRrdh5igBWJDxTiC3t3cnxBPNuwbGn4', 'Content-Length': '30'} 
+ body=b'{"boardName": " @#$pyceqjueq"}' 
+ </msg>
+<msg time="2025-08-08T00:55:56.655249" level="INFO">PUT Response : url=https://api-supernatural.qacoders.dev.br/api/board/68957545e56b350eb66f7b18 
+ status=400, reason=Bad Request 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '84', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:49 GMT', 'Etag': 'W/"54-kPAkPq3704yBNDfw0n6YFGiWzyM"', 'X-Powered-By': 'Express'} 
+ body={"error":["O campo 'diretoria' só pode conter letras e o caractere especial '&amp;'."]} 
+ </msg>
+<msg time="2025-08-08T00:55:56.655351" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:56.655679" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: https://api-supernatural.qacoders.dev.br/api/board/68957545e56b350eb66f7b18</msg>
+<arg>alias=invictus</arg>
+<arg>url=/board/${BOARD_ID}</arg>
+<arg>json=${body}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-08-08T00:55:56.626334" elapsed="0.031188">HTTPError: 400 Client Error: Bad Request for url: https://api-supernatural.qacoders.dev.br/api/board/68957545e56b350eb66f7b18</status>
+</kw>
+<arg>HTTPError: 400*</arg>
+<arg>PUT On Session</arg>
+<arg>alias=invictus</arg>
+<arg>url=/board/${BOARD_ID}</arg>
+<arg>json=${body}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.626246" elapsed="0.031459"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:56.506491" elapsed="0.151274"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:55.707129" elapsed="0.950837"/>
+</test>
+<test id="s1-t3" name="Não funcional: Atualizar diretoria com campo vazio" line="15">
+<kw name="Criar sessão autorizada" owner="login">
+<kw name="Criar sessão" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.659547" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.659002" elapsed="0.000569"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:56.659801" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:56.659658" elapsed="0.000246"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:56.658863" elapsed="0.001083"/>
+</kw>
+<kw name="Login com usuário sysadmin" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.660311" level="INFO">${body} = {'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<var>${body}</var>
+<arg>mail=sysadmin@qacoders.com</arg>
+<arg>password=1234@Test</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.660182" elapsed="0.000151"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.660516" level="INFO">{'mail': 'sysadmin@qacoders.com', 'password': '1234@Test'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.660407" elapsed="0.000143"/>
+</kw>
+<kw name="Criar sessão" owner="login">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:56.660878" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.660779" elapsed="0.000115"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:56.661076" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:56.660959" elapsed="0.000219"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:56.660651" elapsed="0.000566"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:57.403729" level="INFO">POST Request : url=https://api-supernatural.qacoders.dev.br/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '58'} 
+ body=b'{"mail": "sysadmin@qacoders.com", "password": "1234@Test"}' 
+ </msg>
+<msg time="2025-08-08T00:55:57.404171" level="INFO">POST Response : url=https://api-supernatural.qacoders.dev.br/api/login 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '1334', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:49 GMT', 'Etag': 'W/"536-8RSerEKl/mwbCg28ADf4siSi2Iw"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!","user":{"_id":"6888ecda6d0acf13553c9eec","fullName":"Qa-Coders-SYSADMIN","mail":"sysadmin@qacoders.com","password":"$2b$10$LgD0Z/OD9TL6XFx2gPEpq.S6JTP1EDgaT/I5LIo7VeMWOqtzQJh2K","accessProfile":"SYSADMIN","cpf":"11111111111","status":true,"audit":[{"registeredBy":{"userId":"111111111111111111","userLogin":"sysadmin@qacoders.com"},"registrationDate":"terça-feira, 29/07/2025, 12:46:34 BRT","registrationNumber":"01","companyId":"Qa.Coders","_id":"6888ecda6d0acf13553c9eed"}],"__v":0},"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNTAsImV4cCI6MTc1NDcxMTc1MH0.KKGJeS3tSnJwTNIvySomzWuqqUfZEZ35rLMiDh9DLc4"} 
+ </msg>
+<msg time="2025-08-08T00:55:57.404357" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:57.405442" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=invictus</arg>
+<arg>url=/login</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-08T00:55:56.661273" elapsed="0.744308"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.407100" level="INFO">{'msg': 'Olá Qa-Coders-SYSADMIN, autenticação autorizada com sucesso!', 'user': {'_id': '6888ecda6d0acf13553c9eec', 'fullName': 'Qa-Coders-SYSADMIN', 'mail': 'sysadmin@qacoders.com', 'password': '$2b$10$LgD0Z/OD9TL6XFx2gPEpq.S6JTP1EDgaT/I5LIo7VeMWOqtzQJh2K', 'accessProfile': 'SYSADMIN', 'cpf': '11111111111', 'status': True, 'audit': [{'registeredBy': {'userId': '111111111111111111', 'userLogin': 'sysadmin@qacoders.com'}, 'registrationDate': 'terça-feira, 29/07/2025, 12:46:34 BRT', 'registrationNumber': '01', 'companyId': 'Qa.Coders', '_id': '6888ecda6d0acf13553c9eed'}], '__v': 0}, 'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNTAsImV4cCI6MTc1NDcxMTc1MH0.KKGJeS3tSnJwTNIvySomzWuqqUfZEZ35rLMiDh9DLc4'}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.405992" elapsed="0.001251"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.409563" level="INFO">${TOKEN} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9...</msg>
+<arg>${TOKEN}</arg>
+<arg>${resposta.json()["token"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.407522" elapsed="0.002156"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:56.660041" elapsed="0.749790"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.410716" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWV...</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<arg>Authorization=${TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.410131" elapsed="0.000661"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:57.411028" level="INFO">Creating Session using : alias=invictus, url=https://api-supernatural.qacoders.dev.br/api, headers={'accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNTAsImV4cCI6MTc1NDcxMTc1MH0.KKGJeS3tSnJwTNIvySomzWuqqUfZEZ35rLMiDh9DLc4'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=invictus</arg>
+<arg>url=https://api-supernatural.qacoders.dev.br/api</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-08T00:55:57.410886" elapsed="0.000255"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:56.658692" elapsed="0.752495"/>
+</kw>
+<kw name="Atulaizar diretoria com campo vazio" owner="board">
+<kw name="Cadastrar diretoria" owner="board">
+<kw name="Criar diretoria" owner="board">
+<kw name="Generate Random String" owner="String">
+<msg time="2025-08-08T00:55:57.412304" level="INFO">${palavra_randomica} = gONIXhGHm</msg>
+<var>${palavra_randomica}</var>
+<arg>length=9</arg>
+<arg>chars=[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.412132" elapsed="0.000191"/>
+</kw>
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2025-08-08T00:55:57.412484" level="INFO">${palavra_randomica} = gonixhghm</msg>
+<var>${palavra_randomica}</var>
+<arg>${palavra_randomica}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.412392" elapsed="0.000108"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.413008" level="INFO">${PALAVRA_RAMDOMICA} = Bgonixhghm</msg>
+<arg>${PALAVRA_RAMDOMICA}</arg>
+<arg>B${palavra_randomica}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.412564" elapsed="0.000479"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.413587" level="INFO">${BOARD_NAME} = gonixhghm</msg>
+<arg>${BOARD_NAME}</arg>
+<arg>${palavra_randomica}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.413181" elapsed="0.000437"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.413770" level="INFO">gonixhghm</msg>
+<arg>${BOARD_NAME}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.413690" elapsed="0.000108"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:57.412005" elapsed="0.001829"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.414038" level="INFO">${body} = {'boardName': 'gonixhghm'}</msg>
+<var>${body}</var>
+<arg>boardName=${BOARD_NAME}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.413897" elapsed="0.000159"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.414199" level="INFO">{'boardName': 'gonixhghm'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.414124" elapsed="0.000101"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:57.532322" level="INFO">POST Request : url=https://api-supernatural.qacoders.dev.br/api/board/ 
+ path_url=/api/board/ 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNTAsImV4cCI6MTc1NDcxMTc1MH0.KKGJeS3tSnJwTNIvySomzWuqqUfZEZ35rLMiDh9DLc4', 'Content-Length': '26'} 
+ body=b'{"boardName": "gonixhghm"}' 
+ </msg>
+<msg time="2025-08-08T00:55:57.532431" level="INFO">POST Response : url=https://api-supernatural.qacoders.dev.br/api/board/ 
+ status=201, reason=Created 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '344', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:50 GMT', 'Etag': 'W/"158-ozrFS4UDf49dFZNi4Ti0+BBKQdI"', 'X-Powered-By': 'Express'} 
+ body={"msg":"Cadastro realizado com sucesso!","newBoard":{"boardName":"gonixhghm","boardCode":"327","status":true,"audit":[{"registrationDate":"sexta-feira, 08/08/2025, 00:55:50 BRT","registeredBy":{"userId":"6888ecda6d0acf13553c9eec","userLogin":"sysadmin@qacoders.com"},"_id":"68957546e56b350eb66f7b20"}],"_id":"68957546e56b350eb66f7b1f","__v":0}} 
+ </msg>
+<msg time="2025-08-08T00:55:57.532502" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:57.533172" level="INFO">${resposta} = &lt;Response [201]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=invictus</arg>
+<arg>url=/board/</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.414286" elapsed="0.118960"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.534211" level="INFO">{'msg': 'Cadastro realizado com sucesso!', 'newBoard': {'boardName': 'gonixhghm', 'boardCode': '327', 'status': True, 'audit': [{'registrationDate': 'sexta-feira, 08/08/2025, 00:55:50 BRT', 'registeredBy': {'userId': '6888ecda6d0acf13553c9eec', 'userLogin': 'sysadmin@qacoders.com'}, '_id': '68957546e56b350eb66f7b20'}], '_id': '68957546e56b350eb66f7b1f', '__v': 0}}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.533666" elapsed="0.000603"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.535062" level="INFO">${BOARD_ID} = 68957546e56b350eb66f7b1f</msg>
+<arg>${BOARD_ID}</arg>
+<arg>${resposta.json()["newBoard"]["_id"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.534373" elapsed="0.000726"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.535291" level="INFO">68957546e56b350eb66f7b1f</msg>
+<arg>${BOARD_ID}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.535202" elapsed="0.000120"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:57.411857" elapsed="0.123508"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-08T00:55:57.535559" level="INFO">${body} = {'boardName': ''}</msg>
+<var>${body}</var>
+<arg>boardName=</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.535438" elapsed="0.000139"/>
+</kw>
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2025-08-08T00:55:57.598846" level="INFO">PUT Request : url=https://api-supernatural.qacoders.dev.br/api/board/68957546e56b350eb66f7b1f 
+ path_url=/api/board/68957546e56b350eb66f7b1f 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODg4ZWNkYTZkMGFjZjEzNTUzYzllZWMiLCJmdWxsTmFtZSI6IlFhLUNvZGVycy1TWVNBRE1JTiIsIm1haWwiOiJzeXNhZG1pbkBxYWNvZGVycy5jb20iLCJwYXNzd29yZCI6IiQyYiQxMCRMZ0QwWi9PRDlUTDZYRngyZ1BFcHEuUzZKVFAxRURnYVQvSTVMSW83VmVNV09xdHpRSmgySyIsImFjY2Vzc1Byb2ZpbGUiOiJTWVNBRE1JTiIsImNwZiI6IjExMTExMTExMTExIiwic3RhdHVzIjp0cnVlLCJhdWRpdCI6W3sicmVnaXN0ZXJlZEJ5Ijp7InVzZXJJZCI6IjExMTExMTExMTExMTExMTExMSIsInVzZXJMb2dpbiI6InN5c2FkbWluQHFhY29kZXJzLmNvbSJ9LCJyZWdpc3RyYXRpb25EYXRlIjoidGVyw6dhLWZlaXJhLCAyOS8wNy8yMDI1LCAxMjo0NjozNCBCUlQiLCJyZWdpc3RyYXRpb25OdW1iZXIiOiIwMSIsImNvbXBhbnlJZCI6IlFhLkNvZGVycyIsIl9pZCI6IjY4ODhlY2RhNmQwYWNmMTM1NTNjOWVlZCJ9XSwiX192IjowLCJpYXQiOjE3NTQ2MjUzNTAsImV4cCI6MTc1NDcxMTc1MH0.KKGJeS3tSnJwTNIvySomzWuqqUfZEZ35rLMiDh9DLc4', 'Content-Length': '17'} 
+ body=b'{"boardName": ""}' 
+ </msg>
+<msg time="2025-08-08T00:55:57.598964" level="INFO">PUT Response : url=https://api-supernatural.qacoders.dev.br/api/board/68957546e56b350eb66f7b1f 
+ status=400, reason=Bad Request 
+ headers={'Access-Control-Allow-Origin': '*', 'Content-Length': '50', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 08 Aug 2025 03:55:50 GMT', 'Etag': 'W/"32-+CwHCnr2cCygkjBKgpOJ2v10f8g"', 'X-Powered-By': 'Express'} 
+ body={"error":["O campo 'diretoria' é obrigatório."]} 
+ </msg>
+<msg time="2025-08-08T00:55:57.599064" level="INFO">C:\Users\aline\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-supernatural.qacoders.dev.br'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-08-08T00:55:57.599867" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: https://api-supernatural.qacoders.dev.br/api/board/68957546e56b350eb66f7b1f</msg>
+<arg>alias=invictus</arg>
+<arg>url=/board/${BOARD_ID}</arg>
+<arg>json=${body}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-08-08T00:55:57.535750" elapsed="0.065453">HTTPError: 400 Client Error: Bad Request for url: https://api-supernatural.qacoders.dev.br/api/board/68957546e56b350eb66f7b1f</status>
+</kw>
+<arg>HTTPError: 400*</arg>
+<arg>PUT On Session</arg>
+<arg>alias=invictus</arg>
+<arg>url=/board/${BOARD_ID}</arg>
+<arg>json=${body}</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2025-08-08T00:55:57.535657" elapsed="0.065750"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:57.411651" elapsed="0.189895"/>
+</kw>
+<status status="PASS" start="2025-08-08T00:55:56.658402" elapsed="0.943620"/>
+</test>
+<status status="PASS" start="2025-08-08T00:55:54.416296" elapsed="3.187573"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Board Put" id="s1" pass="3" fail="0" skip="0">Board Put</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
